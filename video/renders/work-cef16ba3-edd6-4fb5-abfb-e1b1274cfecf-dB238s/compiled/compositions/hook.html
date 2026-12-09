@@ -1,0 +1,70 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #hook-stage { position: absolute; inset: 0; }
+    #hook-h1 { top: 318px; font-size: 98px; }
+    #hook-h1 .row { display: block; }
+    #hook-road { position: absolute; left: -200px; width: 3400px; top: 1062px; height: 10px; background-image: linear-gradient(90deg, rgba(255,255,255,0.35) 0 90px, transparent 90px 170px); background-size: 170px 10px; }
+    #hook-car { position: absolute; left: 210px; top: 760px; width: 660px; height: 298px; }
+    #hook-bat { position: absolute; left: 120px; top: 590px; width: 104px; height: 171px; }
+    #hook-pedal { position: absolute; left: 700px; top: 596px; width: 150px; height: 118px; border-radius: 26px; background: #151622; border: 8px solid #d6f720; display: flex; align-items: center; justify-content: center; color: #d6f720; font-weight: 900; font-style: italic; font-size: 38px; }
+    #hook-curi { left: 300px; top: 612px; }
+    #hook-bolt { position: absolute; left: 360px; top: 930px; width: 70px; height: 105px; }
+    #hook-plus { position: absolute; left: 238px; top: 560px; color: #d6f720; font-weight: 900; font-style: italic; font-size: 48px; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hook-stage">
+      <h1 id="hook-h1" class="headline"><span class="row" id="hook-l1">TEKAN BREK =</span><span class="row lime" id="hook-l2">CAS BATERI?! ⚡</span></h1>
+      <div id="hook-road"></div>
+      <div id="hook-car"></div>
+      <div id="hook-bat"></div>
+      <div id="hook-pedal">BREK</div>
+      <div id="hook-curi" class="sticker white">‘curi’ tenaga?! 🤫</div>
+      <div id="hook-bolt"></div>
+      <div id="hook-plus">+⚡</div>
+    </div>
+  </div>
+  <script>
+    document.getElementById("hook-car").innerHTML = LP.car({ id: "hookcar", stripe: true });
+    document.getElementById("hook-bat").innerHTML = LP.battery({ id: "hookbat" });
+    document.getElementById("hook-bolt").innerHTML = LP.bolt();
+
+    const tl = gsap.timeline({ paused: true });
+    // 0.0 — the hook line is already on frame 0, landing from slightly large
+    tl.fromTo("#hook-l1", { scale: 1.1, opacity: 1 }, { scale: 1, duration: 0.45, ease: "expo.out" }, 0);
+    tl.fromTo("#hook-l2", { scale: 1.1, opacity: 1 }, { scale: 1, duration: 0.45, ease: "expo.out" }, 0.06);
+    // road moves while the car "drives"
+    tl.fromTo("#hook-road", { x: 0 }, { x: -1360, duration: 4.65, ease: "none" }, 0.2);
+    tl.to("#hook-road", { x: -1420, duration: 0.4, ease: "power3.out" }, 4.85);
+    // car arrives
+    tl.fromTo("#hook-car", { x: -170 }, { x: 0, duration: 0.8, ease: "expo.out" }, 0);
+    tl.fromTo(".hookcar-wheel", { rotation: 0 }, { rotation: 2520, duration: 4.6, ease: "none", svgOrigin: "0 0" }, 0.25);
+    tl.to(".hookcar-wheel", { rotation: 2580, duration: 0.35, ease: "power3.out", svgOrigin: "0 0" }, 4.85);
+    // hybrid stripe glows
+    tl.fromTo("#hook-car", { filter: "drop-shadow(0 0 0px rgba(214,247,32,0))" }, { filter: "drop-shadow(0 0 46px rgba(214,247,32,0.85))", duration: 0.35, ease: "power2.out", immediateRender: false }, 1.15);
+    tl.to("#hook-car", { filter: "drop-shadow(0 0 16px rgba(214,247,32,0.35))", duration: 0.6, ease: "power2.inOut" }, 1.5);
+    // 'curi' sticker on the word
+    tl.fromTo("#hook-curi", { scale: 0, rotation: -14, opacity: 1 }, { scale: 1, rotation: -5, duration: 0.45, ease: "back.out(2.2)" }, 2.78);
+    tl.to("#hook-curi", { scale: 0.6, opacity: 0, duration: 0.2, ease: "power3.in" }, 4.35);
+    // pedal + battery arrive
+    tl.fromTo("#hook-pedal", { scale: 0, opacity: 1 }, { scale: 1, duration: 0.4, ease: "back.out(2)" }, 4.3);
+    tl.fromTo("#hook-bat", { scale: 0, opacity: 1 }, { scale: 1, duration: 0.4, ease: "back.out(2)" }, 4.4);
+    tl.set(".hookbat-fill", { scaleY: 0.22, transformOrigin: "50% 100%" }, 0);
+    // 4.85 — brake press
+    tl.to("#hook-pedal", { scaleY: 0.78, y: 14, duration: 0.1, ease: "power2.in" }, 4.85);
+    tl.to("#hook-pedal", { scaleY: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, 5.0);
+    tl.to("#hook-car", { rotation: 1.6, transformOrigin: "80% 90%", duration: 0.15, ease: "power2.out" }, 4.88);
+    tl.to("#hook-car", { rotation: 0, duration: 0.45, ease: "back.out(2.5)" }, 5.03);
+    // bolt flies wheel -> battery
+    tl.fromTo("#hook-bolt", { x: 0, y: 0, scale: 0.4, opacity: 0 }, { scale: 1.1, opacity: 1, duration: 0.12, ease: "power2.out" }, 5.0);
+    tl.to("#hook-bolt", { x: -190, duration: 0.42, ease: "power2.inOut" }, 5.05);
+    tl.to("#hook-bolt", { y: -300, duration: 0.42, ease: "back.in(1.4)" }, 5.05);
+    tl.to("#hook-bolt", { scale: 0.2, opacity: 0, duration: 0.1, ease: "power2.in" }, 5.42);
+    tl.to(".hookbat-fill", { scaleY: 0.85, duration: 0.45, ease: "power3.out", transformOrigin: "50% 100%" }, 5.45);
+    tl.fromTo("#hook-bat", { scale: 1 }, { scale: 1.15, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 5.45);
+    tl.fromTo("#hook-plus", { opacity: 0, y: 10 }, { opacity: 1, y: -30, duration: 0.35, ease: "power3.out" }, 5.48);
+    // exit — whip out into the next scene
+    tl.to("#hook-stage", { x: -260, opacity: 0, filter: "blur(14px)", duration: 0.22, ease: "power3.in" }, 5.76);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

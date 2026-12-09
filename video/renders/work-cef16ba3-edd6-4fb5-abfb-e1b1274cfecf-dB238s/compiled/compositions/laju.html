@@ -1,0 +1,109 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #laju-stage { position: absolute; inset: 0; }
+    .laju-h1 { top: 392px; font-size: 90px; }
+    #laju-lines { position: absolute; left: 0; right: 0; top: 600px; height: 460px; }
+    .laju-line { position: absolute; height: 8px; border-radius: 8px; background: rgba(255,255,255,0.5); }
+    #laju-car { position: absolute; left: 210px; top: 780px; width: 660px; height: 298px; }
+    #laju-eng { position: absolute; left: 150px; top: 610px; width: 200px; height: 164px; }
+    #laju-mot { position: absolute; left: 720px; top: 600px; width: 180px; height: 180px; }
+    #laju-plus { position: absolute; left: 0; right: 0; top: 626px; text-align: center; color: #fff; font-weight: 900; font-size: 110px; }
+    #laju-power { left: 380px; top: 640px; }
+    #laju-bars { position: absolute; left: 150px; top: 640px; width: 780px; }
+    .laju-row { display: flex; align-items: center; gap: 22px; margin-bottom: 34px; }
+    .laju-name { width: 190px; color: #fff; font-weight: 800; font-size: 38px; text-align: right; }
+    .laju-bar { height: 76px; border-radius: 20px; display: flex; align-items: center; justify-content: flex-end; padding-right: 22px; font-size: 44px; }
+    #laju-bar1 { width: 560px; background: #6f7484; }
+    #laju-bar2 { width: 300px; background: #d6f720; }
+    #laju-bars-title { color: #c9ccd6; font-weight: 800; font-size: 30px; letter-spacing: 0.14em; margin-bottom: 22px; text-align: center; }
+    #laju-sky { position: absolute; left: 90px; top: 690px; width: 900px; height: 340px; }
+    #laju-mini { position: absolute; left: 380px; top: 914px; width: 300px; height: 135px; }
+    #laju-jimat { left: 620px; top: 640px; }
+  </style>
+  <div id="root" data-composition-id="laju" data-width="1080" data-height="1920">
+    <div id="laju-stage">
+      <div id="laju-kicker" class="kicker"><span>BILA LAJU 🚀</span></div>
+      <h1 id="laju-h1a" class="headline laju-h1">Bila <span class="lime">LAJU…</span></h1>
+      <h1 id="laju-h1b" class="headline laju-h1">Enjin + Motor<br /><span class="lime">KERJA SEKALI</span></h1>
+      <h1 id="laju-h1c" class="headline laju-h1">Hasil dia… 👀</h1>
+      <h1 id="laju-h1d" class="headline laju-h1">Minyak <span class="lime">KURANG</span><br />dibakar ⛽</h1>
+      <h1 id="laju-h1e" class="headline laju-h1">Terutama dalam<br /><span class="lime">BANDAR 🏙️</span></h1>
+      <div id="laju-lines" data-layout-allow-overflow>
+        <div class="laju-line" style="left:80px;top:20px;width:260px"></div>
+        <div class="laju-line" style="left:520px;top:90px;width:340px"></div>
+        <div class="laju-line" style="left:240px;top:170px;width:200px"></div>
+        <div class="laju-line" style="left:700px;top:260px;width:280px"></div>
+        <div class="laju-line" style="left:40px;top:330px;width:320px"></div>
+        <div class="laju-line" style="left:600px;top:420px;width:220px"></div>
+      </div>
+      <div id="laju-car"></div>
+      <div id="laju-eng"></div>
+      <div id="laju-mot"></div>
+      <div id="laju-plus">+</div>
+      <div id="laju-power" class="sticker">= 💪 POWER</div>
+      <div id="laju-bars">
+        <div id="laju-bars-title">MINYAK DIBAKAR</div>
+        <div class="laju-row"><div class="laju-name">Biasa</div><div id="laju-bar1" class="laju-bar">🔥🔥🔥</div></div>
+        <div class="laju-row"><div class="laju-name">Hybrid</div><div id="laju-bar2" class="laju-bar">🔥</div></div>
+      </div>
+      <div id="laju-sky"></div>
+      <div id="laju-mini"></div>
+      <div id="laju-jimat" class="sticker">JIMAT 💸</div>
+    </div>
+  </div>
+  <script>
+    document.getElementById("laju-car").innerHTML = LP.car({ id: "lajucar", stripe: true });
+    document.getElementById("laju-eng").innerHTML = LP.engine({ id: "leng" });
+    document.getElementById("laju-mot").innerHTML = LP.motor({ id: "lmot" });
+    document.getElementById("laju-sky").innerHTML = LP.skyline();
+    document.getElementById("laju-mini").innerHTML = LP.car({ id: "lmini", stripe: true });
+
+    const tl = gsap.timeline({ paused: true });
+    const swapIn = (sel, t) => tl.fromTo(sel, { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power3.out" }, t);
+    const swapOut = (sel, t) => tl.to(sel, { opacity: 0, filter: "blur(10px)", duration: 0.15, ease: "power2.in" }, t);
+
+    tl.fromTo("#laju-kicker span", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(2)" }, 0.05);
+    tl.fromTo("#laju-h1a", { opacity: 0, filter: "blur(10px)", x: 180 }, { opacity: 1, filter: "blur(0px)", x: 0, duration: 0.4, ease: "expo.out" }, 0.1);
+    // speed: streaks + fast car
+    tl.fromTo("#laju-car", { x: 900, filter: "blur(14px)" }, { x: 0, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 0.05);
+    tl.fromTo(".lajucar-wheel", { rotation: 0 }, { rotation: 3600, duration: 3.0, ease: "none", svgOrigin: "0 0" }, 0.05);
+    tl.fromTo(".laju-line", { x: 700, opacity: 0 }, { x: -1100, opacity: 1, duration: 0.55, ease: "none", stagger: { each: 0.09, repeat: 4 } }, 0.1);
+    tl.fromTo("#laju-car", { y: 0 }, { y: -5, duration: 0.07, ease: "sine.inOut", yoyo: true, repeat: 37, immediateRender: false }, 0.6);
+    // 'enjin dan motor kerja sekali'
+    swapOut("#laju-h1a", 1.05);
+    swapIn("#laju-h1b", 1.15);
+    tl.fromTo("#laju-eng", { x: -420, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: "expo.out" }, 1.2);
+    tl.fromTo("#laju-mot", { x: 420, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: "expo.out" }, 1.35);
+    tl.fromTo("#laju-plus", { scale: 0, opacity: 1 }, { scale: 1, duration: 0.3, ease: "back.out(2.5)" }, 1.6);
+    tl.to("#laju-eng", { x: 150, duration: 0.25, ease: "power3.in" }, 2.0);
+    tl.to("#laju-mot", { x: -150, duration: 0.25, ease: "power3.in" }, 2.0);
+    tl.to("#laju-plus", { scale: 0, duration: 0.15 }, 2.05);
+    tl.fromTo("#laju-power", { scale: 0, rotation: -10 }, { scale: 1, rotation: -3, duration: 0.35, ease: "back.out(2.6)" }, 2.22);
+    tl.to("#laju-eng, #laju-mot", { scale: 0.4, opacity: 0, duration: 0.18, ease: "power2.in" }, 2.22);
+    // clear part A
+    tl.to("#laju-power", { scale: 0.5, opacity: 0, duration: 0.18, ease: "power3.in" }, 3.0);
+    tl.to("#laju-car", { x: 1100, filter: "blur(14px)", duration: 0.3, ease: "power3.in" }, 3.0);
+    tl.to("#laju-lines", { opacity: 0, duration: 0.2 }, 3.0);
+    // 'hasil dia'
+    swapOut("#laju-h1b", 3.05);
+    swapIn("#laju-h1c", 3.2);
+    // 'minyak kurang dibakar'
+    swapOut("#laju-h1c", 4.05);
+    swapIn("#laju-h1d", 4.15);
+    tl.fromTo("#laju-bars", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 4.2);
+    tl.fromTo("#laju-bar1", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.5, ease: "expo.out" }, 4.3);
+    tl.fromTo("#laju-bar2", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.5, ease: "expo.out" }, 4.6);
+    tl.to("#laju-bars", { opacity: 0, y: -20, duration: 0.2, ease: "power2.in" }, 5.25);
+    // 'terutama waktu dalam bandar'
+    swapOut("#laju-h1d", 5.25);
+    swapIn("#laju-h1e", 5.35);
+    tl.fromTo(".sky-b", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.5, ease: "back.out(1.6)", stagger: 0.04 }, 5.4);
+    tl.fromTo("#laju-sky", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 5.4);
+    tl.fromTo("#laju-mini", { x: -700 }, { x: 0, duration: 0.7, ease: "expo.out" }, 5.7);
+    tl.fromTo(".lmini-wheel", { rotation: 0 }, { rotation: 900, duration: 1.6, ease: "none", svgOrigin: "0 0" }, 5.7);
+    tl.fromTo("#laju-jimat", { scale: 0, rotation: 14 }, { scale: 1, rotation: 5, duration: 0.4, ease: "back.out(2.4)" }, 6.6);
+    tl.to("#laju-stage", { scale: 1.06, opacity: 0, filter: "blur(14px)", duration: 0.22, ease: "power3.in" }, 7.18);
+    window.__timelines["laju"] = tl;
+  </script>
+</template>

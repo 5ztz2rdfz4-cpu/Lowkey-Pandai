@@ -1,0 +1,85 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #biasa-stage { position: absolute; inset: 0; }
+    #biasa-h1a, #biasa-h1b { top: 392px; font-size: 92px; }
+    #biasa-meter { position: absolute; left: 190px; top: 560px; width: 700px; }
+    #biasa-meter-label { color: #c9ccd6; font-weight: 800; font-size: 30px; letter-spacing: 0.14em; margin-bottom: 10px; display: flex; justify-content: space-between; }
+    #biasa-meter-track { height: 40px; border-radius: 999px; background: #1d1f2c; border: 4px solid #2f3242; overflow: hidden; }
+    #biasa-meter-fill { width: 100%; height: 100%; background: #d6f720; border-radius: 999px; }
+    #biasa-road { position: absolute; left: -200px; width: 3400px; top: 1062px; height: 10px; background-image: linear-gradient(90deg, rgba(255,255,255,0.35) 0 90px, transparent 90px 170px); background-size: 170px 10px; }
+    #biasa-car { position: absolute; left: 210px; top: 760px; width: 660px; height: 298px; }
+    .biasa-disc { position: absolute; width: 130px; height: 130px; border-radius: 50%; background: radial-gradient(circle, rgba(255,140,60,0.95) 0%, rgba(255,90,40,0.55) 45%, rgba(255,60,30,0) 72%); }
+    #biasa-disc1 { left: 321px; top: 921px; }
+    #biasa-disc2 { left: 656px; top: 921px; }
+    .biasa-heat { position: absolute; width: 150px; height: 230px; }
+    #biasa-heat1 { left: 311px; top: 690px; }
+    #biasa-heat2 { left: 646px; top: 690px; }
+    #biasa-haba { right: 140px; top: 650px; }
+    #biasa-hilang { position: absolute; left: 0; right: 0; top: 760px; text-align: center; }
+    #biasa-hilang span { display: inline-block; padding: 10px 34px; border: 8px solid #fff; border-radius: 20px; color: #fff; font-weight: 900; font-style: italic; font-size: 92px; background: rgba(11,11,20,0.82); }
+  </style>
+  <div id="root" data-composition-id="biasa" data-width="1080" data-height="1920">
+    <div id="biasa-stage">
+      <div id="biasa-kicker" class="kicker grey"><span>KERETA BIASA ⛽</span></div>
+      <h1 id="biasa-h1a" class="headline">Bila tekan <span class="orange">brek…</span></h1>
+      <h1 id="biasa-h1b" class="headline">Tenaga ➜ <span class="orange">HABA 🔥</span></h1>
+      <div id="biasa-meter">
+        <div id="biasa-meter-label"><span>TENAGA GERAK</span><span id="biasa-pct">100%</span></div>
+        <div id="biasa-meter-track"><div id="biasa-meter-fill"></div></div>
+      </div>
+      <div id="biasa-road"></div>
+      <div id="biasa-heat1" class="biasa-heat"></div>
+      <div id="biasa-heat2" class="biasa-heat"></div>
+      <div id="biasa-car"></div>
+      <div id="biasa-disc1" class="biasa-disc"></div>
+      <div id="biasa-disc2" class="biasa-disc"></div>
+      <div id="biasa-haba" class="sticker orange-bg">PANAS! 🥵</div>
+      <div id="biasa-hilang"><span>HILANG 💨</span></div>
+    </div>
+  </div>
+  <script>
+    document.getElementById("biasa-car").innerHTML = LP.car({ id: "biasacar", body: "#9aa0ae", brakeGlow: true });
+    const wave = (d) => `<svg viewBox="0 0 150 230" width="100%" height="100%" overflow="visible"><path class="heatline" d="M${d} 220 C${d - 22} 190 ${d + 22} 160 ${d} 130 C${d - 22} 100 ${d + 22} 70 ${d} 40" stroke="#ff7a3d" stroke-width="10" fill="none" stroke-linecap="round"/></svg>`;
+    ["biasa-heat1", "biasa-heat2"].forEach((id) => {
+      document.getElementById(id).innerHTML = `<div style="position:absolute;inset:0">${wave(40)}</div><div style="position:absolute;inset:0">${wave(75)}</div><div style="position:absolute;inset:0">${wave(110)}</div>`;
+    });
+
+    const tl = gsap.timeline({ paused: true });
+    // enter: blur swap on the same stage
+    tl.fromTo("#biasa-kicker span", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(2)" }, 0.05);
+    tl.fromTo("#biasa-h1a", { opacity: 0, filter: "blur(10px)", x: 180 }, { opacity: 1, filter: "blur(0px)", x: 0, duration: 0.4, ease: "expo.out" }, 0.08);
+    tl.fromTo("#biasa-car", { x: 900, filter: "blur(12px)" }, { x: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 0.05);
+    tl.fromTo("#biasa-road", { x: 0 }, { x: -1100, duration: 1.75, ease: "none" }, 0.05);
+    tl.to("#biasa-road", { x: -1180, duration: 0.45, ease: "power3.out" }, 1.8);
+    tl.fromTo(".biasacar-wheel", { rotation: 0 }, { rotation: 1500, duration: 1.75, ease: "none", svgOrigin: "0 0" }, 0.05);
+    tl.to(".biasacar-wheel", { rotation: 1560, duration: 0.4, ease: "power3.out", svgOrigin: "0 0" }, 1.8);
+    tl.fromTo(".biasacar-tailglow", { opacity: 0 }, { opacity: 0.9, duration: 0.15 }, 1.8);
+    // brake dip
+    tl.to("#biasa-car", { rotation: 1.8, transformOrigin: "80% 90%", duration: 0.15, ease: "power2.out" }, 1.82);
+    tl.to("#biasa-car", { rotation: 0, duration: 0.5, ease: "back.out(2.5)" }, 1.97);
+    // discs glow, heat rises
+    tl.fromTo(".biasa-disc", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.5, ease: "power2.out" }, 2.0);
+    tl.fromTo(".biasa-heat", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 2.3);
+    tl.fromTo(".biasa-heat > div", { y: 0 }, { y: -60, duration: 2.6, ease: "none", stagger: 0.12 }, 2.3);
+    tl.to(".biasa-heat", { opacity: 0, duration: 0.5, ease: "power2.in" }, 4.7);
+    tl.to(".biasa-disc", { opacity: 0.25, duration: 0.8, ease: "power2.in" }, 4.4);
+    // headline swap on 'tenaga'
+    tl.to("#biasa-h1a", { opacity: 0, filter: "blur(10px)", duration: 0.16, ease: "power2.in" }, 2.35);
+    tl.fromTo("#biasa-h1b", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power3.out" }, 2.45);
+    // energy meter appears full, drains on 'hilang'
+    tl.fromTo("#biasa-meter", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 2.5);
+    tl.fromTo("#biasa-meter-fill", { scaleX: 1, transformOrigin: "0% 50%", backgroundColor: "#d6f720" }, { scaleX: 0.0, backgroundColor: "#ff7a3d", duration: 1.5, ease: "power2.in" }, 3.5);
+    const pct = { v: 100 };
+    tl.fromTo(pct, { v: 100 }, { v: 0, duration: 1.5, ease: "power2.in", onUpdate: () => { document.getElementById("biasa-pct").textContent = Math.round(pct.v) + "%"; } }, 3.5);
+    // 'PANAS' sticker on 'haba'
+    tl.fromTo("#biasa-haba", { scale: 0, rotation: 16 }, { scale: 1, rotation: 6, duration: 0.4, ease: "back.out(2.4)" }, 3.6);
+    tl.to("#biasa-haba", { scale: 0.5, opacity: 0, duration: 0.18, ease: "power3.in" }, 4.75);
+    // HILANG stamp
+    tl.fromTo("#biasa-hilang span", { scale: 2.2, rotation: -14, opacity: 0 }, { scale: 1, rotation: -7, opacity: 1, duration: 0.3, ease: "power4.out" }, 4.85);
+    tl.to("#biasa-car", { opacity: 0.35, duration: 0.3 }, 4.85);
+    // exit
+    tl.to("#biasa-stage", { x: -260, opacity: 0, filter: "blur(14px)", duration: 0.22, ease: "power3.in" }, 5.27);
+    window.__timelines["biasa"] = tl;
+  </script>
+</template>
